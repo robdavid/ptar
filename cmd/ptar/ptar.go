@@ -1,14 +1,15 @@
 package main
 
 import (
-	"gopkg.in/alecthomas/kingpin.v2"
 	"io"
 	"log"
 	"os"
 
-	"github.com/zgiles/ptar/pkg/index"
-	"github.com/zgiles/ptar/pkg/ptar"
-	"github.com/zgiles/ptar/pkg/scanner"
+	"github.com/alecthomas/kingpin/v2"
+
+	"github.com/robdavid/ptar/pkg/index"
+	"github.com/robdavid/ptar/pkg/ptar"
+	"github.com/robdavid/ptar/pkg/scanner"
 )
 
 type rootConfig struct {

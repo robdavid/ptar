@@ -7,7 +7,7 @@ RPMVERSION := $(if $(RPMVERSIONRAW),$(RPMVERSIONRAW),0.0.1)
 RPMRELEASERAW := $(shell git describe --tags --always --dirty | sed -rn  's/^[v]*([0-9.]+)*[-]*(.*)/\2/p' | sed 's/-/./g')
 RPMRELEASE := $(if $(RPMRELEASERAW),$(RPMRELEASERAW),1)
 # VENDOR := "-mod=vendor"
-PKGBASE := github.com/zgiles/ptar/cmd
+PKGBASE := github.com/robdavid/ptar/cmd
 
 all: cmd-ptar
 

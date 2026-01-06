@@ -8,9 +8,10 @@ import (
 	"fmt"
 
 	"github.com/pierrec/lz4"
-	index "github.com/zgiles/ptar/pkg/index"
-	// "github.com/zgiles/ptar/pkg/scanner"
-	"github.com/zgiles/ptar/pkg/writecounter"
+	index "github.com/robdavid/ptar/pkg/index"
+
+	// "github.com/robdavid/ptar/pkg/scanner"
+	"github.com/robdavid/ptar/pkg/writecounter"
 
 	// xz "github.com/remyoudompheng/go-liblzma"
 	"io"
@@ -142,7 +143,11 @@ func (arch *Archive) tarChannel(threadnum int) {
 	// ientries := make(chan IndexItem, 1024)
 	indexwg := new(sync.WaitGroup)
 
-	filename := arch.OutputPath + "." + strconv.Itoa(threadnum) + ".tar" + arch.Compression
+	filename := arch.OutputPath + "." + strconv.Itoa(threadnum) + ".tar"
+	if arch.Compression != "" {
+		filename += "." + arch.Compression
+	}
+
 	f, ferr := arch.FileMaker(filename)
 	if ferr != nil {
 		panic(ferr)
@@ -152,11 +157,7 @@ func (arch *Archive) tarChannel(threadnum int) {
 
 	switch arch.Compression {
 	case "gz":
-		var err error
 		r = gzip.NewWriter(f)
-		if err != nil {
-			panic(err)
-		}
 		defer r.Close()
 	case "lz4":
 		r = lz4.NewWriter(f)
