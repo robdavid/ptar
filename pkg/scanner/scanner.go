@@ -1,7 +1,9 @@
 package scanner
 
 import (
-	"github.com/karrick/godirwalk"
+	"io/fs"
+
+	"github.com/charlievieth/fastwalk"
 )
 
 type Scanner struct {
@@ -12,17 +14,18 @@ func NewScanner() *Scanner {
 }
 
 func (scanner *Scanner) Scan(inputpath string, entries chan string, errors chan error) {
-	err := godirwalk.Walk(inputpath, &godirwalk.Options{
-		Unsorted: true,
-		Callback: func(osPathname string, de *godirwalk.Dirent) error {
-			entries <- osPathname
-			return nil
-		},
-		ErrorCallback: func(osPathname string, err error) godirwalk.ErrorAction {
+	conf := fastwalk.Config{
+		Sort: fastwalk.SortLexical,
+	}
+	walkFn := func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
 			errors <- err
-			return godirwalk.SkipNode
-		},
-	})
+		} else {
+			entries <- path
+		}
+		return nil
+	}
+	err := fastwalk.Walk(&conf, inputpath, walkFn)
 	if err != nil {
 		errors <- err
 	}
